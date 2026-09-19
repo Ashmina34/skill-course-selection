@@ -1,0 +1,27 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Course Selection</title>
+</head>
+
+<body>
+
+    <h1>Course Selection</h1>
+
+    <p>You must select both NME and SKB courses.</p>
+
+    <button onclick="startSelection()">Start Course Selection</button>
+
+<script>
+
+function startSelection() {
+
+    localStorage.setItem("courseType", "NME");
+
+    window.location.href = "courses.html";
+}
+
+</script>
+
+</body>
+</html>

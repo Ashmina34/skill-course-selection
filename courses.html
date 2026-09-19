@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course List</title>
+</head>
+
+<body>
+
+    <h1 id="title">Available Courses</h1>
+
+    <div id="courseList"></div>
+
+<script>
+
+let type = localStorage.getItem("courseType");
+
+let courses = [];
+
+if (type === "NME") {
+
+    courses = [
+        "Digital Marketing",
+        "Communication Skills",
+        "Financial Literacy",
+        "Entrepreneurship"
+    ];
+
+} else {
+
+    courses = [
+        "Python Programming",
+        "Web Development",
+        "Data Analytics",
+        "Cyber Security"
+    ];
+}
+
+document.getElementById("title").innerText =
+    type + " Courses";
+
+let seats =
+    JSON.parse(localStorage.getItem("courseSeats")) || {};
+
+let list = document.getElementById("courseList");
+
+courses.forEach(function(course) {
+
+    let currentSeats = seats[course] || 0;
+    let availableSeats = 40 - currentSeats;
+
+    let courseText = document.createElement("p");
+
+    courseText.innerHTML =
+        "<b>" + course + "</b><br>" +
+        "Registered: " + currentSeats + " / 40<br>" +
+        "Available: " + availableSeats;
+
+    list.appendChild(courseText);
+
+    if (currentSeats >= 40) {
+
+        let fullText = document.createElement("p");
+
+        fullText.innerHTML =
+            "❌ <b>Course Full</b>";
+
+        list.appendChild(fullText);
+
+    } else {
+
+        let button = document.createElement("button");
+
+        button.innerText = "Select Course";
+
+        button.onclick = function() {
+
+            localStorage.setItem("selectedCourse", course);
+            localStorage.setItem("selectedCourseType", type);
+
+            window.location.href = "eligibility.html";
+        };
+
+        list.appendChild(button);
+    }
+
+    list.appendChild(document.createElement("hr"));
+
+});
+
+</script>
+
+</body>
+</html>

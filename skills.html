@@ -1,0 +1,37 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Select Your Skills</title>
+</head>
+
+<body>
+
+    <h1>Select Your Skills</h1>
+
+    <p>Choose the skills you already know:</p>
+
+    <input type="checkbox" name="skill" value="Python"> Python
+    <input type="checkbox" name="skill" value="C++"> C / C++
+    <input type="checkbox" name="skill" value="HTML"> HTML & CSS
+    <input type="checkbox" name="skill" value="Java"> Java
+    <input type="checkbox" name="skill" value="Excel"> Excel
+
+    <br>
+
+    <button onclick="saveSkills()">Next</button>
+    <script>
+function saveSkills() {
+    let skills = [];
+
+    document.querySelectorAll('input[name="skill"]:checked').forEach(function(skill) {
+        skills.push(skill.value);
+    });
+
+    localStorage.setItem("skills", JSON.stringify(skills));
+
+    window.location.href = "interest.html";
+}
+</script>
+
+</body>
+</html>

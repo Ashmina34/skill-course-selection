@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Eligibility</title>
+</head>
+
+<body>
+
+    <h1>Course Eligibility</h1>
+
+    <div id="message"></div>
+
+    <br>
+
+    <button id="confirmButton" onclick="confirmCourse()">
+        Confirm Course
+    </button>
+
+<script>
+
+let department = localStorage.getItem("department");
+let course = localStorage.getItem("selectedCourse");
+let courseType = localStorage.getItem("selectedCourseType");
+
+let courseDepartment = "";
+
+
+// Course offered by which department?
+if (course === "Python Programming" ||
+    course === "Web Development" ||
+    course === "Cyber Security") {
+
+    courseDepartment = "BSc IT";
+
+}
+else if (course === "Data Analytics") {
+
+    courseDepartment = "BSc CS";
+
+}
+else if (course === "Digital Marketing" ||
+         course === "Communication Skills") {
+
+    courseDepartment = "BCom";
+
+}
+else {
+
+    courseDepartment = "BCA";
+
+}
+
+
+// Same department check
+if (department === courseDepartment) {
+
+    document.getElementById("message").innerHTML =
+        "<h2>❌ Course Not Available</h2>" +
+        "<p>You cannot select a course offered by your own department.</p>";
+
+    document.getElementById("confirmButton").style.display = "none";
+
+}
+else {
+
+    document.getElementById("message").innerHTML =
+        "<h2>✅ You are eligible</h2>" +
+        "<p><b>Course Type:</b> " + courseType + "</p>" +
+        "<p><b>Selected Course:</b> " + course + "</p>" +
+        "<p><b>Course Offered By:</b> " + courseDepartment + "</p>";
+}
+
+
+function confirmCourse() {
+
+    window.location.href = "confirmation.html";
+
+}
+
+</script>
+
+</body>
+</html>

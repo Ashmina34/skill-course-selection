@@ -1,0 +1,147 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Course Confirmation</title>
+</head>
+
+<body>
+
+<h1>Course Confirmation</h1>
+
+<div id="details"></div>
+
+<script>
+
+let name = localStorage.getItem("studentName");
+let registerNo = localStorage.getItem("registerNo");
+let department = localStorage.getItem("department");
+
+let course = localStorage.getItem("selectedCourse");
+let courseType = localStorage.getItem("selectedCourseType");
+
+let registrations =
+    JSON.parse(localStorage.getItem("registrations")) || [];
+
+let seats =
+    JSON.parse(localStorage.getItem("courseSeats")) || {};
+
+let student = registrations.find(function(item) {
+    return item.registerNo === registerNo;
+});
+
+if (!student) {
+
+    student = {
+        registerNo: registerNo,
+        name: name,
+        department: department
+    };
+
+    registrations.push(student);
+}
+
+let currentSeats = seats[course] || 0;
+
+
+// NME
+if (courseType === "NME") {
+
+    if (student.nmeCourse) {
+
+        document.getElementById("details").innerHTML =
+            "<h2>❌ NME Already Selected</h2>";
+
+    } else if (currentSeats >= 40) {
+
+        document.getElementById("details").innerHTML =
+            "<h2>❌ Course Full</h2>";
+
+    } else {
+
+        student.nmeCourse = course;
+
+        seats[course] = currentSeats + 1;
+
+        localStorage.setItem(
+            "courseSeats",
+            JSON.stringify(seats)
+        );
+
+        localStorage.setItem(
+            "registrations",
+            JSON.stringify(registrations)
+        );
+
+        document.getElementById("details").innerHTML =
+            "<h2>✅ NME Course Selected!</h2>" +
+            "<p><b>NME:</b> " + course + "</p>" +
+            "<p>Students Registered: " +
+            seats[course] + " / 40</p>" +
+            "<br>" +
+            "<h3>Now select your SKB course.</h3>" +
+            "<button onclick=\"selectSKB()\">Select SKB Course</button>";
+    }
+
+}
+
+
+// SKB
+else {
+
+    if (student.skbCourse) {
+
+        document.getElementById("details").innerHTML =
+            "<h2>❌ SKB Already Selected</h2>";
+
+    } else if (!student.nmeCourse) {
+
+        document.getElementById("details").innerHTML =
+            "<h2>❌ Please select NME first.</h2>";
+
+    } else if (currentSeats >= 40) {
+
+        document.getElementById("details").innerHTML =
+            "<h2>❌ Course Full</h2>";
+
+    } else {
+
+        student.skbCourse = course;
+
+        seats[course] = currentSeats + 1;
+
+        localStorage.setItem(
+            "courseSeats",
+            JSON.stringify(seats)
+        );
+
+        localStorage.setItem(
+            "registrations",
+            JSON.stringify(registrations)
+        );
+
+        document.getElementById("details").innerHTML =
+            "<h2>🎉 Registration Completed!</h2>" +
+            "<p><b>Name:</b> " + name + "</p>" +
+            "<p><b>Register Number:</b> " + registerNo + "</p>" +
+            "<p><b>Department:</b> " + department + "</p>" +
+            "<hr>" +
+            "<p><b>NME Course:</b> " +
+            student.nmeCourse + "</p>" +
+            "<p><b>SKB Course:</b> " +
+            student.skbCourse + "</p>" +
+            "<h3>✅ Both courses selected successfully!</h3>";
+    }
+}
+
+
+function selectSKB() {
+
+    localStorage.setItem("courseType", "SKB");
+
+    window.location.href = "courses.html";
+}
+
+</script>
+
+</body>
+</html>

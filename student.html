@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+
+<body>
+
+    <h1>Student Registration</h1>
+
+    <label>Student Name:</label><br>
+    <input type="text" id="studentName">
+
+    <br><br>
+
+    <label>Register Number:</label><br>
+    <input type="text" id="registerNo">
+
+    <br><br>
+
+    <label>Department:</label><br>
+    <select id="department">
+        <option value="">Select Department</option>
+        <option value="BSc IT">B.Sc IT</option>
+        <option value="BSc CS">B.Sc Computer Science</option>
+        <option value="BCom">B.Com</option>
+        <option value="BCA">BCA</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="continueStudent()">Continue</button>
+
+<script>
+
+function continueStudent() {
+
+    let name = document.getElementById("studentName").value.trim();
+    let registerNo = document.getElementById("registerNo").value.trim();
+    let department = document.getElementById("department").value;
+
+    if (name === "" || registerNo === "" || department === "") {
+        alert("Please fill all the details.");
+        return;
+    }
+
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("registerNo", registerNo);
+    localStorage.setItem("department", department);
+
+    window.location.href = "courses-type.html";
+}
+
+</script>
+
+</body>
+</html>
